@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Clinic..</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="/assets/img/blueMedical.jpg" rel="icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- Main CSS File -->
+    <link href="/assets/css/main.css" rel="stylesheet">
+
+    <!-- =======================================================
+  * Template Name: Clinic
+  * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
+  * Updated: Jul 23 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+</head>
+
+<body class="index-page">
+    <header id="header" class="header fixed-top">
+        <div class="branding d-flex align-items-cente">
+
+            <div class="container position-relative d-flex align-items-center justify-content-between">
+                <a href="/doctor/doctorDashbord" class="logo d-flex align-items-center">
+                    <!-- Uncomment the line below if you also wish to use an image logo -->
+                    <!-- <img src="/assets/img/logo.webp" alt=""> -->
+                    <h1 class="sitename">Hello <span class="text-primary fw-bold ">Doctor</span></h1>
+                </a>
+
+                <nav id="navmenu" class="navmenu">
+                    <ul>
+                        <li><a href="/doctor/doctorDashbord">Home</a></li>
+                        <li><a href="/doctor/patient">Your Patient</a></li>
+                        <li><a href="/doctor/profile">profile</a></li>
+                        <li>
+                            <a href="/doctor/logout" class="btn btn-danger ms-2 px-4 py-1 text-white">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="main">
+    <div class="container mt-22">
+        <div class="card shadow-lg border-0 rounded-4">
+            
+            <!-- Card Header -->
+            <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                <h4 class="mb-0">
+                    <i class="fa-solid fa-bed-pulse me-2"></i>
+                    Your Patient List
+                </h4>
+            </div>
+
+            <!-- Card Body -->
+            <div class="card-body p-4">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle text-center">
+                        <thead class="table-light">
+                            <tr>
+                                <th>No</th>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Email</th>
+                                <th>Gender</th>
+                                <th>Mobile Number</th>
+                            </tr>
+                        </thead>
+
+                        <tbody class="">
+                            <% if (patient && patient.length > 0) { %>
+                                <% patient.forEach((item, index) => { %>
+                                    <tr>
+                                        <td class="fw-semibold">
+                                            <%= index + 1 %>
+                                        </td>
+
+                                        <td class="fw-semibold text-capitalize">
+                                            <i class="fa-solid fa-user me-1 text-primary"></i>
+                                            <%= item.name %>
+                                        </td>
+
+                                        <td>
+                                            <%= item.age %> yrs
+                                        </td>
+                                        <td>
+                                            <%= item.email %> 
+                                        </td>
+
+                                        <td>
+                                            <span class="badge 
+                                                <%= item.gender === 'male' ? 'bg-info' : 'bg-warning text-dark' %>">
+                                                <%= item.gender %>
+                                            </span>
+                                        </td>
+
+                                        <td>
+                                            <i class="fa-solid fa-phone me-1 text-success"></i>
+                                            <%= item.number %>
+                                        </td>
+                                    </tr>
+                                <% }) %>
+                            <% } else { %>
+                                <tr>
+                                    <td colspan="5" class="text-muted py-4">
+                                        <i class="fa-solid fa-user-slash fa-2x mb-2 d-block"></i>
+                                        No Patients Found
+                                    </td>
+                                </tr>
+                            <% } %>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</main>

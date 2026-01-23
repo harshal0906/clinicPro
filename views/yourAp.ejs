@@ -1,0 +1,144 @@
+<%- include('partials/start') %>
+
+    <div class="container mt-22 mb-5">
+
+        <div>
+            <!-- Search Box -->
+        <div class="row justify-content-center mt-22">
+            <div class="col-md-6">
+                <form action="/searchAppointment" method="get" class="d-flex gap-2">
+                    <input type="email" name="email" class="form-control" placeholder="Enter your Email to See Your Appointment" required>
+                    <button type="submit" class="btn btn-primary">
+                        Search
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Result Section -->
+
+        <% if (data) { %>
+            <div class="row justify-content-center mt-5">
+                <div class="col-md-8">
+                    <div class="card shadow-lg border-0">
+                        <div class="card-header bg-primary text-white text-center">
+                            <h5 class="mb-0">Appointment Details</h5>
+                        </div>
+
+                        <div class="card-body">
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <p><strong>Name:</strong>
+                                        <%= data.name %>
+                                    </p>
+                                    <p><strong>Email:</strong>
+                                        <%= data.email %>
+                                    </p>
+                                    <p><strong>Phone:</strong>
+                                        <%= data.number %>
+                                    </p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <p><strong>Age:</strong>
+                                        <%= data.age %>
+                                    </p>
+                                    <p><strong>Gender:</strong>
+                                        <%= data.gender %>
+                                    </p>
+                                    <p><strong>Doctor:</strong>
+                                        <%= data.doctor?.name || "Not Assigned" %>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <hr>
+
+                            <div class="text-center">
+                                <a href="/editAp/<%= data._id %>" class="btn btn-warning mx-2 mt-3">
+                                    Edit Appointment
+                                </a>
+                                <a href="/deleteAp/<%= data._id %>" class="btn btn-danger mx-2 mt-3">
+                                    Delete Appointment
+                                </a>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <% } %>
+        </div>
+        <div class="container mt-22">
+            <div class="card  shadow-lg border-0 rounded-4">
+                <div class="card-header bg-primary text-white text-center py-3 rounded-top-4">
+                    <h4 class="mb-0">
+                        <i class="fa-solid fa-bed-pulse me-2"></i>
+                        Patient List
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle text-center">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>No</th>
+                                    <th>Name</th>
+                                    <th>Age</th>
+                                    <th>Email</th>
+                                    <th>Gender</th>
+                                    <th>Mobile Number</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <% if (clients && clients.length> 0) { %>
+                                    <% clients.forEach((item, index)=> { %>
+                                        <tr>
+                                            <td class="fw-semibold">
+                                                <%= index + 1 %>
+                                            </td>
+
+                                            <td class="fw-semibold text-capitalize">
+                                                <i class="fa-solid fa-user me-1 text-primary"></i>
+                                                <%= item.name %>
+                                            </td>
+
+                                            <td>
+                                                <%= item.age %> yrs
+                                            </td>
+                                            <td>
+                                                <%= item.email %>
+                                            </td>
+
+                                            <td>
+                                                <span class="badge 
+                                                <%= item.gender === 'male' ? 'bg-info' : 'bg-warning text-dark' %>">
+                                                    <%= item.gender %>
+                                                </span>
+                                            </td>
+
+                                            <td>
+                                                <i class="fa-solid fa-phone me-1 text-success"></i>
+                                                <%= item.number %>
+                                            </td>
+                                        </tr>
+                                        <% }) %>
+                                            <% } else { %>
+                                                <tr>
+                                                    <td colspan="5" class="text-center text-muted py-4">
+                                                        <i class="fa-solid fa-user-slash fa-2x mb-2 d-block"></i>
+                                                        No Patients Found
+                                                    </td>
+                                                </tr>
+                                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <%- include('partials/end') %>

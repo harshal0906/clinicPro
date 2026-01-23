@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Clinic..</title>
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+
+    <!-- Favicons -->
+    <link href="/assets/img/blueMedical.jpg" rel="icon">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Montserrat:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <!-- Vendor CSS Files -->
+    <link href="/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link href="/assets/vendor/aos/aos.css" rel="stylesheet">
+    <link href="/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+    <link href="/assets/vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    <link href="/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+
+    <!-- Main CSS File -->
+    <link href="/assets/css/main.css" rel="stylesheet">
+
+    <!-- =======================================================
+  * Template Name: Clinic
+  * Template URL: https://bootstrapmade.com/clinic-bootstrap-template/
+  * Updated: Jul 23 2025 with Bootstrap v5.3.7
+  * Author: BootstrapMade.com
+  * License: https://bootstrapmade.com/license/
+    ======================================================== -->
+</head>
+
+<body class="index-page">
+    <header id="header" class="header fixed-top">
+        <div class="branding d-flex align-items-cente">
+
+            <div class="container position-relative d-flex align-items-center justify-content-between">
+                <a href="/doctor/doctorDashbord" class="logo d-flex align-items-center">
+                    <!-- Uncomment the line below if you also wish to use an image logo -->
+                    <!-- <img src="/assets/img/logo.webp" alt=""> -->
+                    <h1 class="sitename">Hello <span class="text-primary fw-bold ">Doctor</span></h1>
+                </a>
+
+                <nav id="navmenu" class="navmenu">
+                    <ul>
+                        <li><a href="/doctor/doctorDashbord">Home</a></li>
+                        <li><a href="/doctor/patient">Your Patient</a></li>
+                        <li><a href="/doctor/profile">profile</a></li>
+                        <li>
+                            <a href="/doctor/logout" class="btn btn-danger ms-2 px-4 py-1 text-white">
+                                Logout
+                            </a>
+                        </li>
+
+                    </ul>
+                    <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+                </nav>
+
+            </div>
+        </div>
+    </header>
+
+    <main id="main">
+        <section class="d-flex align-items-center justify-content-center min-vh-100"
+            style="background: linear-gradient(135deg, #e9eff5, #dfe8f1);">
+            <div class="container">
+                <div class="container mt-22 mb-5">
+                    <div class="row justify-content-center">
+                        <div class="col-md-6">
+
+                            <div class="card shadow-lg border-0 p-4">
+                                <h3 class="text-center mb-4">Edit Account</h3>
+
+                                <form action="/doctor/editAcc/<%= doctor._id %>" method="POST">
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Name</label>
+                                        <input type="text" name="name" class="form-control" value="<%= doctor.name %>"
+                                            required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Email</label>
+                                        <input type="email" name="email" class="form-control"
+                                            value="<%= doctor.email %>" required>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label class="form-label">Specialization</label>
+
+                                        <div class="position-relative">
+                                            <select name="specialization" class="form-control form-control-md pe-5"
+                                                required>
+
+                                                <option value="">Select specialization</option>
+
+                                                <option value="Radiologist" <%=doctor.specialization==="Radiologist"
+                                                    ? "selected" : "" %>>
+                                                    Radiologist
+                                                </option>
+
+                                                <option value="Emergency Medicine"
+                                                    <%=doctor.specialization==="Emergency Medicine" ? "selected" : "" %>
+                                                    >
+                                                    Emergency Medicine
+                                                </option>
+
+                                                <option value="Oncologist" <%=doctor.specialization==="Oncologist"
+                                                    ? "selected" : "" %>>
+                                                    Oncologist
+                                                </option>
+
+                                                <option value="Dermatologist" <%=doctor.specialization==="Dermatologist"
+                                                    ? "selected" : "" %>>
+                                                    Dermatologist
+                                                </option>
+
+                                                <option value="Pediatrician" <%=doctor.specialization==="Pediatrician"
+                                                    ? "selected" : "" %>>
+                                                    Pediatrician
+                                                </option>
+
+                                                <option value="Orthopedic Surgeon"
+                                                    <%=doctor.specialization==="Orthopedic Surgeon" ? "selected" : "" %>
+                                                    >
+                                                    Orthopedic Surgeon
+                                                </option>
+
+                                                <option value="Neurologist" <%=doctor.specialization==="Neurologist"
+                                                    ? "selected" : "" %>>
+                                                    Neurologist
+                                                </option>
+
+                                                <option value="Cardiologist" <%=doctor.specialization==="Cardiologist"
+                                                    ? "selected" : "" %>>
+                                                    Cardiologist
+                                                </option>
+
+                                            </select>
+
+                                            <i
+                                                class="fa-solid fa-chevron-down position-absolute top-50 end-0 translate-middle-y me-3 text-muted"></i>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="d-flex justify-content-between mt-4">
+                                        <button type="submit" class="btn btn-warning">Update Account</button>
+                                        <a href="/doctor/deleteAcc/<%= doctor._id %>" class="btn btn-danger">Delete
+                                            Account</a>
+                                    </div>
+
+                                </form>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+        </section>
+    </main>
